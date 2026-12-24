@@ -1,0 +1,47 @@
+{
+  "name": "Pawnz",
+  "manufacturer": "GreasyCratez",
+  "version": "0.1.0",
+  "sdk-version": "1.2",
+  "format": "vst2",
+  "kind": "effect",
+  "uid": "Pwnz",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Effect",
+  "shortName": "PAWNZ",
+  "knobs": [
+    {
+      "parameter": 1,
+      "label": "Gadget"
+    },
+    {
+      "parameter": 2,
+      "label": "Volume"
+    },
+    {
+      "parameter": 4,
+      "label": "Mix"
+    }
+  ],
+  "shiftKnobs": [
+    {
+      "parameter": 9,
+      "label": "Cover"
+    },
+    {
+      "parameter": 13,
+      "label": "Room"
+    },
+    {
+      "parameter": 6,
+      "label": "Damage"
+    }
+  ],
+  "file32": "VST/pawnz-arm32.so",
+  "file64": "VST/pawnz-arm64.so",
+  "description": "A pawn shop shelf with forty-eight gadgets to play your sound through: phones, radios, toys, tape recorders, a gramophone, laptops, TVs, car speakers and station horns. Real recorded and modelled impulse responses, plus what no impulse holds: small speakers breaking up, phone lines, radio and bad codecs. Put it under a pillow or in a dryer, point an old microphone at it, stand it in a stairwell, surf between four gadgets in time, or load your own impulse responses.",
+  "author": "GreasyCratez",
+  "url": "https://greasy.wtf/cratez",
+  "license": "MIT"
+}

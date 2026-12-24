@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "pawnz",
+  "kind": "effect",
+  "style": "multi-fx",
+  "family": "Lo-fi",
+  "tags": [
+    "lo-fi",
+    "convolution",
+    "vintage",
+    "radio",
+    "telephone",
+    "room",
+    "glitch",
+    "circuit-bent"
+  ],
+  "clap": [
+    "audio-effect",
+    "multi-effects",
+    "filter",
+    "distortion",
+    "reverb",
+    "stereo"
+  ],
+  "vst3": "Fx|Distortion|Reverb"
+}

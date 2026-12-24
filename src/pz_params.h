@@ -1,0 +1,103 @@
+// Written by tools/panel.py: do not edit. The order and the ids are permanent.
+#pragma once
+#include "mpc_plugin.h"
+namespace pz {
+enum Param { koutput, kgadget, kvolume, kreal, kmix, ksignal, kdamage, knoise, knlevel, kcover, kcvamt, kmic, kdist, kroom, krmamt, klows, kdrops, ktuning, klowcut, khighcut, krate, kbits, kbattery, krattle, ktorn, kntone, kwhen, kcvsize, kcvtone, kangle, kmdrive, krmsize, kdecay, kpre, krmtone, krmwidth, kmove, ksurf, kevery, korder, kburst, kslotb, kslotc, kslotd, kchance, ksquash, klow, khigh, kwidth, kspeakers, kpower, kknext, kkl1, kkl2, kkl3, kkl4, kkl5, kkl6, kkl7, kkup, kkdown, kkback, kkgad, kkcov, kkroom, kkclear, kb_motor, kb_water, kb_stick, kb_cross, kb_howl, kb_ring, kb_tone, kb_bend, kd_now, kd_meter, kd_slot, kd_path, kd_l1, kd_l2, kd_l3, kd_l4, kd_l5, kd_l6, kd_l7, kd_pick, kd_gad, kd_cov, kd_room, kd_say, Count };
+constexpr int kLive0 = kd_now, kBent0 = kb_motor, kKey0 = kpower, kMeter = 13, kLines = 7;
+inline mpc::Param descriptor(int i) {
+    switch (i) {
+    case 0: return mpc::floatParam("output","Output",-30.000000f,12.000000f,0.000000f,"",1);
+    case 1: return mpc::choiceParam("gadget","Gadget",{"Smartphone","Cheap Phone","Flip Phone","Brick Phone","Desk Phone","Candlestick","Pay Phone","Baby Monitor","Walkie-Talkie","CB Radio","Intercom","Megaphone","Pocket Radio","Tube Radio","Clock Radio","Taxi Radio","Tiny Keyboard","T-Shirt Amp","Talking Doll","Toy Robot","Greeting Card","Pocket Game","Arcade Cabinet","Toy Turntable","Cassette Recorder","Boombox","Loud Headphones","Earbud On Desk","Memo Recorder","Gramophone","Answer Machine","Noise Machine","Thin Laptop","Beige Computer","Bluetooth Can","Smart Speaker","Portable TV","Flat TV","Car Front","Car Rear","Stage Wedge","Practice Amp","Bass Combo","Next Car Subs","School Speaker","Station Horn","Drive-In Speaker","Your Gadget"},0);
+    case 2: return mpc::floatParam("volume","Volume",-12.000000f,36.000000f,0.000000f,"",1);
+    case 3: return mpc::floatParam("real","Wear",0.000000f,200.000000f,100.000000f,"",0);
+    case 4: return mpc::floatParam("mix","Mix",0.000000f,100.000000f,100.000000f,"",0);
+    case 5: return mpc::choiceParam("signal","Signal",{"As Sold","Clean","Landline","Old Exchange","Cell Call","Bad Cell","Web Call","AM Radio","Shortwave","FM Radio","Walkie","Toy Chip","Low MP3","Bluetooth"},0);
+    case 6: return mpc::floatParam("damage","Damage",0.000000f,100.000000f,40.000000f,"",0);
+    case 7: return mpc::choiceParam("noise","Noise",{"As Sold","None","Hiss","Hum","Static","Crackle","Vinyl","Tape","Fan","Rain","Street","Crowd"},0);
+    case 8: return mpc::floatParam("nlevel","Noise Level",0.000000f,100.000000f,40.000000f,"",0);
+    case 9: return mpc::choiceParam("cover","Cover",{"None","Blanket","Pillow","Cardboard Box","Storage Bin","Soda Can","Chip Tube","Beer Keg","Dog Bowl","Clay Jar","Lamp Shade","Drain Pipe","Oven","Clothes Dryer","Washing Machine","Toilet Bowl","Air Vent","Car Trunk","Next Door","Underwater","Your Cover"},0);
+    case 10: return mpc::floatParam("cvamt","Cover Amount",0.000000f,100.000000f,100.000000f,"",0);
+    case 11: return mpc::choiceParam("mic","Mic",{"None","Studio Condenser","Stage Dynamic","Old Ribbon","Crystal","Carbon Button","Camcorder","In A Pocket","Taped To It","Karaoke"},0);
+    case 12: return mpc::floatParam("dist","Mic Distance",0.000000f,100.000000f,0.000000f,"",0);
+    case 13: return mpc::choiceParam("room","Room",{"None","Bedroom","Bathroom","Living Room","Big Living Room","Towel Closet","Fireplace","Garage","Stairwell","Coffee Shop","Freight Elevator","Parking Garage","Underpass","Back Alley","Arena","Your Room"},0);
+    case 14: return mpc::floatParam("rmamt","Room Amount",0.000000f,100.000000f,40.000000f,"",0);
+    case 15: return mpc::floatParam("lows","Keep Lows",0.000000f,100.000000f,0.000000f,"",0);
+    case 16: return mpc::floatParam("drops","Dropouts",0.000000f,100.000000f,0.000000f,"",0);
+    case 17: return mpc::floatParam("tuning","Tuning",-100.000000f,100.000000f,0.000000f,"",0);
+    case 18: return mpc::floatParam("lowcut","Low Cut",0.000000f,100.000000f,0.000000f,"",0);
+    case 19: return mpc::floatParam("highcut","High Cut",0.000000f,100.000000f,100.000000f,"",0);
+    case 20: return mpc::floatParam("rate","Rate",0.000000f,100.000000f,100.000000f,"",0);
+    case 21: return mpc::floatParam("bits","Bits",2.000000f,16.000000f,16.000000f,"",1);
+    case 22: return mpc::floatParam("battery","Flat Battery",0.000000f,100.000000f,0.000000f,"",0);
+    case 23: return mpc::floatParam("rattle","Rattle",0.000000f,100.000000f,0.000000f,"",0);
+    case 24: return mpc::floatParam("torn","Torn Cone",0.000000f,100.000000f,0.000000f,"",0);
+    case 25: return mpc::floatParam("ntone","Noise Tone",-100.000000f,100.000000f,0.000000f,"",0);
+    case 26: return mpc::choiceParam("when","Noise When",{"With Music","Always"},0);
+    case 27: return mpc::floatParam("cvsize","Cover Size",50.000000f,200.000000f,100.000000f,"",0);
+    case 28: return mpc::floatParam("cvtone","Cover Tone",-100.000000f,100.000000f,0.000000f,"",0);
+    case 29: return mpc::floatParam("angle","Mic Angle",0.000000f,100.000000f,0.000000f,"",0);
+    case 30: return mpc::floatParam("mdrive","Mic Drive",0.000000f,100.000000f,0.000000f,"",0);
+    case 31: return mpc::floatParam("rmsize","Room Size",50.000000f,150.000000f,100.000000f,"",0);
+    case 32: return mpc::floatParam("decay","Room Length",5.000000f,100.000000f,100.000000f,"",0);
+    case 33: return mpc::floatParam("pre","Room Delay",0.000000f,120.000000f,0.000000f,"",0);
+    case 34: return mpc::floatParam("rmtone","Room Tone",-100.000000f,100.000000f,0.000000f,"",0);
+    case 35: return mpc::floatParam("rmwidth","Room Width",0.000000f,200.000000f,100.000000f,"",0);
+    case 36: return mpc::floatParam("move","Move",0.000000f,100.000000f,0.000000f,"",0);
+    case 37: return mpc::choiceParam("surf","Surf",{"Off","On"},0);
+    case 38: return mpc::choiceParam("every","Every",{"1/16","1/8","1/4","1/2","1 Bar","2 Bars","4 Bars"},2);
+    case 39: return mpc::choiceParam("order","Order",{"A B","A B C","A B C D","There And Back","Any","A, Then Any"},0);
+    case 40: return mpc::floatParam("burst","Static Burst",0.000000f,100.000000f,30.000000f,"",0);
+    case 41: return mpc::choiceParam("slotb","Gadget B",{"Smartphone","Cheap Phone","Flip Phone","Brick Phone","Desk Phone","Candlestick","Pay Phone","Baby Monitor","Walkie-Talkie","CB Radio","Intercom","Megaphone","Pocket Radio","Tube Radio","Clock Radio","Taxi Radio","Tiny Keyboard","T-Shirt Amp","Talking Doll","Toy Robot","Greeting Card","Pocket Game","Arcade Cabinet","Toy Turntable","Cassette Recorder","Boombox","Loud Headphones","Earbud On Desk","Memo Recorder","Gramophone","Answer Machine","Noise Machine","Thin Laptop","Beige Computer","Bluetooth Can","Smart Speaker","Portable TV","Flat TV","Car Front","Car Rear","Stage Wedge","Practice Amp","Bass Combo","Next Car Subs","School Speaker","Station Horn","Drive-In Speaker","Your Gadget"},14);
+    case 42: return mpc::choiceParam("slotc","Gadget C",{"Smartphone","Cheap Phone","Flip Phone","Brick Phone","Desk Phone","Candlestick","Pay Phone","Baby Monitor","Walkie-Talkie","CB Radio","Intercom","Megaphone","Pocket Radio","Tube Radio","Clock Radio","Taxi Radio","Tiny Keyboard","T-Shirt Amp","Talking Doll","Toy Robot","Greeting Card","Pocket Game","Arcade Cabinet","Toy Turntable","Cassette Recorder","Boombox","Loud Headphones","Earbud On Desk","Memo Recorder","Gramophone","Answer Machine","Noise Machine","Thin Laptop","Beige Computer","Bluetooth Can","Smart Speaker","Portable TV","Flat TV","Car Front","Car Rear","Stage Wedge","Practice Amp","Bass Combo","Next Car Subs","School Speaker","Station Horn","Drive-In Speaker","Your Gadget"},29);
+    case 43: return mpc::choiceParam("slotd","Gadget D",{"Smartphone","Cheap Phone","Flip Phone","Brick Phone","Desk Phone","Candlestick","Pay Phone","Baby Monitor","Walkie-Talkie","CB Radio","Intercom","Megaphone","Pocket Radio","Tube Radio","Clock Radio","Taxi Radio","Tiny Keyboard","T-Shirt Amp","Talking Doll","Toy Robot","Greeting Card","Pocket Game","Arcade Cabinet","Toy Turntable","Cassette Recorder","Boombox","Loud Headphones","Earbud On Desk","Memo Recorder","Gramophone","Answer Machine","Noise Machine","Thin Laptop","Beige Computer","Bluetooth Can","Smart Speaker","Portable TV","Flat TV","Car Front","Car Rear","Stage Wedge","Practice Amp","Bass Combo","Next Car Subs","School Speaker","Station Horn","Drive-In Speaker","Your Gadget"},11);
+    case 44: return mpc::floatParam("chance","Skip Chance",0.000000f,100.000000f,0.000000f,"",0);
+    case 45: return mpc::floatParam("squash","Squash",0.000000f,100.000000f,0.000000f,"",0);
+    case 46: return mpc::floatParam("low","Low",-12.000000f,12.000000f,0.000000f,"",1);
+    case 47: return mpc::floatParam("high","High",-12.000000f,12.000000f,0.000000f,"",1);
+    case 48: return mpc::floatParam("width","Width",0.000000f,200.000000f,100.000000f,"",0);
+    case 49: return mpc::choiceParam("speakers","Speakers",{"One","Two"},0);
+    case 50: return mpc::boolParam("power","Power",true);
+    case 51: return mpc::boolParam("knext","Next Gadget",false);
+    case 52: return mpc::boolParam("kl1","Line 1",false);
+    case 53: return mpc::boolParam("kl2","Line 2",false);
+    case 54: return mpc::boolParam("kl3","Line 3",false);
+    case 55: return mpc::boolParam("kl4","Line 4",false);
+    case 56: return mpc::boolParam("kl5","Line 5",false);
+    case 57: return mpc::boolParam("kl6","Line 6",false);
+    case 58: return mpc::boolParam("kl7","Line 7",false);
+    case 59: return mpc::boolParam("kup","Page Up",false);
+    case 60: return mpc::boolParam("kdown","Page Down",false);
+    case 61: return mpc::boolParam("kback","Folder Back",false);
+    case 62: return mpc::boolParam("kgad","Load Gadget",false);
+    case 63: return mpc::boolParam("kcov","Load Cover",false);
+    case 64: return mpc::boolParam("kroom","Load Room",false);
+    case 65: return mpc::boolParam("kclear","Clear Files",false);
+    case 66: return mpc::floatParam("b_motor","Motorboat",0.000000f,100.000000f,0.000000f,"",0);
+    case 67: return mpc::floatParam("b_water","Water",0.000000f,100.000000f,0.000000f,"",0);
+    case 68: return mpc::floatParam("b_stick","Stuck",0.000000f,100.000000f,0.000000f,"",0);
+    case 69: return mpc::floatParam("b_cross","Crossed",0.000000f,100.000000f,0.000000f,"",0);
+    case 70: return mpc::floatParam("b_howl","Howl",0.000000f,100.000000f,0.000000f,"",0);
+    case 71: return mpc::floatParam("b_ring","Ringer",0.000000f,100.000000f,0.000000f,"",0);
+    case 72: return mpc::choiceParam("b_tone","Ring Tone",{"Bell","Chirp","Buzz"},0);
+    case 73: return mpc::boolParam("b_bend","Bend",false);
+    case 74: return mpc::boolParam("d_now","Now Playing",false);
+    case 75: return mpc::intParam("d_meter","Meter",0,12,0,"");
+    case 76: return mpc::intParam("d_slot","Surf Lamp",0,4,0,"");
+    case 77: return mpc::boolParam("d_path","Folder",false);
+    case 78: return mpc::boolParam("d_l1","File 1",false);
+    case 79: return mpc::boolParam("d_l2","File 2",false);
+    case 80: return mpc::boolParam("d_l3","File 3",false);
+    case 81: return mpc::boolParam("d_l4","File 4",false);
+    case 82: return mpc::boolParam("d_l5","File 5",false);
+    case 83: return mpc::boolParam("d_l6","File 6",false);
+    case 84: return mpc::boolParam("d_l7","File 7",false);
+    case 85: return mpc::intParam("d_pick","Picked Line",0,7,0,"");
+    case 86: return mpc::boolParam("d_gad","Your Gadget Is",false);
+    case 87: return mpc::boolParam("d_cov","Your Cover Is",false);
+    case 88: return mpc::boolParam("d_room","Your Room Is",false);
+    case 89: return mpc::boolParam("d_say","Message",false);
+    default: return {};
+    }
+}
+constexpr const char* unitOf[] = {"dB","","dB","%","%","","%","","%","","%","","%","","%","%","%","%","%","%","%","bit","%","%","%","%","","%","%","%","%","%","%","ms","%","%","%","","","","%","","","","%","%","dB","dB","%","","","","","","","","","","","","","","","","","","%","%","%","%","%","%","","","","","","","","","","","","","","","","","",""};
+}
