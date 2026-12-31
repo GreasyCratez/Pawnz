@@ -8,7 +8,7 @@ import pathlib
 
 import gadgets as S
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 UID = "Pwnz"
 DESCRIPTION = (
     "A pawn shop shelf with forty-eight gadgets to play your sound through: phones, radios, toys, tape recorders, a gramophone, "
@@ -191,6 +191,9 @@ add("d_pick", "Picked Line", 0, 0, LINES, "", "int")
 for k, n in (("gad", "Your Gadget Is"), ("cov", "Your Cover Is"), ("room", "Your Room Is")):
     add("d_" + k, n, 0, 0, 1, "", "bool")
 add("d_say", "Message", 0, 0, 1, "", "bool")
+# 0.1.1: a file of the Banks folder on a knob, for hosts without a touch screen. 0 = none
+for k, n in (("gadget", "Gadget"), ("cover", "Cover"), ("room", "Room")):
+    add("bank_" + k, "Bank " + n, 0, 0, 99, "", "int")
 
 ID = {p[0]: i for i, p in enumerate(params)}
 assert len(ID) == len(params), "duplicate id"

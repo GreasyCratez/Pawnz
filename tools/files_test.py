@@ -28,6 +28,10 @@ wav(mine / "Float.wav", 48000, 32, 1, lambda t: rnd.uniform(-1, 1) * math.exp(-t
 wav(mine / "Deep/Hall 96k.wav", 96000, 24, 2, lambda t: rnd.uniform(-1, 1) * math.exp(-t * 6), 1.2)
 for n in range(12):
     wav(mine / "Many" / ("%02d.wav" % n), 44100, 16, 1, lambda t: math.exp(-t * 300), .05)
+banks = plug / "Content/Banks"                              # the Bank knobs: 1 Alpha, 2 Beta, 3 a broken one, 4 Own
+(banks / "More").mkdir(parents=True, exist_ok=True); (plug / "Banks").mkdir()
+shutil.copy(mine / "Echo.wav", banks / "Alpha.wav"); shutil.copy(mine / "Float.wav", banks / "More/Beta.wav")
+(banks / "More/Junk.wav").write_bytes(b"RIFF\x10\0\0\0WAVEjunkjunkjunk"); shutil.copy(mine / "Echo.wav", plug / "Banks/Own.wav")
 (mine / "Broken.wav").write_bytes(b"RIFF\x10\0\0\0WAVEjunkjunkjunk"); (mine / "notes.txt").write_text("x"); (mine / "song.mp3").write_bytes(b"x")
 zig = find_zig(); inc = "-I" + str(sdk / "framework")
 jobs = [subprocess.Popen(zig + ["c++", "-std=c++17", "-O2", "-target", "x86_64-linux-gnu.2.31", inc] + a) for a in

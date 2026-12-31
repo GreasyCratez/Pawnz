@@ -71,6 +71,36 @@ int main(int, char** v)
     reopen("a saved project", true);
     const std::string dir = std::string(v[2]) + "/Pawnz IRs", off = dir + " away";
     std::rename(dir.c_str(), off.c_str()); reopen("with the folder gone", false); std::rename(off.c_str(), dir.c_str());
+    {   // the Banks folder in the plugin's own folder, on the Bank knobs
+        auto turn = [](Plug& p, int k, int n) { p.set(k, (float)n); p.wait(); p.wait(); };
+        std::vector<uint8_t> kept;
+        {
+            Plug p(v[1]);
+            check(p.text(kbank_gadget) == "None", "a Bank knob starts at None", p.text(kbank_gadget));
+            const auto before = p.play();
+            turn(p, kbank_gadget, 1); check(p.text(kbank_gadget) == "Alpha" && p.text(kgadget) == "Your Gadget" && p.text(kd_gad).find("Alpha") != std::string::npos, "Bank Gadget 1 loads the first file", p.text(kbank_gadget) + " / " + p.text(kd_gad));
+            const auto after = p.play(); double diff = 0; for (size_t i = 0; i < after.size(); ++i) diff = std::max(diff, (double)std::fabs(after[i] - before[i]));
+            check(diff > 0.02 && rms(after) > 0.01, "and is heard", std::to_string(diff));
+            turn(p, kbank_cover, 2); check(p.text(kbank_cover) == "Beta" && p.text(kcover) == "Your Cover" && p.text(kd_cov).find("Beta") != std::string::npos, "Bank Cover reads a folder inside", p.text(kd_cov));
+            turn(p, kbank_room, 4); check(p.text(kbank_room) == "Own" && p.text(kroom) == "Your Room" && p.text(kd_room).find("Own") != std::string::npos, "Bank Room: a Banks folder straight in the plugin's folder", p.text(kd_room));
+            turn(p, kbank_gadget, 70); check(p.text(kbank_gadget) == "--" && p.text(kd_gad).find("Alpha") != std::string::npos, "past the last file nothing changes", p.text(kd_gad));
+            turn(p, kbank_gadget, 3); check(p.text(kd_say) == "Cannot read that file" && p.text(kd_gad).find("Alpha") != std::string::npos, "a broken file changes nothing", p.text(kd_say));
+            turn(p, kbank_gadget, 2);
+            void* c = nullptr; const VstIntPtr n = p.d(effGetChunk, 0, 0, &c); kept.assign((uint8_t*)c, (uint8_t*)c + n);
+            check(p.open("Pawnz IRs") && p.open("Echo"), "the file page still works"); p.press(kkgad);
+            check(p.text(kbank_gadget) == "None" && p.text(kd_gad).find("Echo") != std::string::npos, "a file from elsewhere puts the knob at None", p.text(kbank_gadget));
+            p.press(kkclear); check(p.text(kbank_cover) == "None" && p.text(kbank_room) == "None", "Clear puts the knobs at None", p.text(kbank_cover) + " / " + p.text(kbank_room));
+        }
+        const std::string first = std::string(v[2]) + "/VST2 Plugins/GreasyCratez - VST - Pawnz/Content/Banks/Alpha.wav";
+        for (int gone = 0; gone < 2; ++gone)
+        {
+            if (gone) std::rename(first.c_str(), (first + ".away").c_str());
+            Plug q(v[1]); q.d(effSetChunk, 0, (VstIntPtr)kept.size(), kept.data()); q.wait(); q.rest();
+            check(q.text(kbank_gadget) == "Beta" && q.text(kbank_cover) == "Beta" && q.text(kbank_room) == "Own" && q.text(kd_gad).find("Beta") != std::string::npos,
+                  gone ? "also after an earlier file was removed" : "a project brings files and knobs back", q.text(kbank_gadget) + " / " + q.text(kbank_cover) + " / " + q.text(kbank_room));
+            if (gone) std::rename((first + ".away").c_str(), first.c_str());
+        }
+    }
     std::printf("FILES: %s\n", fails ? "FAILED" : "all pass"); std::fflush(stdout);
     return fails ? 1 : 0;
 }

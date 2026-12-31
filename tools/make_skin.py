@@ -331,7 +331,7 @@ def build_page(name):
         groups.append([i for i, _ in col])
         boxes.append(rect(fx0 + 3, row0 - 1, fx1 - fx0 - 6, pitch * (len(col) - 1) + h + 2))
     if name == "FILES":                                                    # the knobs stay useful while you listen to a file
-        groups = [[ID[k] for k in col] for col in PROGRAM_MODE]
+        groups = [[ID[k] for k in col] for col in [["bank_gadget", "bank_cover", "bank_room", "mix"]] + PROGRAM_MODE[1:]]   # the Bank knobs load without a touch
     finish(name, groups, boxes)
 
 

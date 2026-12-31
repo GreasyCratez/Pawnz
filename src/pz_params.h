@@ -2,7 +2,7 @@
 #pragma once
 #include "mpc_plugin.h"
 namespace pz {
-enum Param { koutput, kgadget, kvolume, kreal, kmix, ksignal, kdamage, knoise, knlevel, kcover, kcvamt, kmic, kdist, kroom, krmamt, klows, kdrops, ktuning, klowcut, khighcut, krate, kbits, kbattery, krattle, ktorn, kntone, kwhen, kcvsize, kcvtone, kangle, kmdrive, krmsize, kdecay, kpre, krmtone, krmwidth, kmove, ksurf, kevery, korder, kburst, kslotb, kslotc, kslotd, kchance, ksquash, klow, khigh, kwidth, kspeakers, kpower, kknext, kkl1, kkl2, kkl3, kkl4, kkl5, kkl6, kkl7, kkup, kkdown, kkback, kkgad, kkcov, kkroom, kkclear, kb_motor, kb_water, kb_stick, kb_cross, kb_howl, kb_ring, kb_tone, kb_bend, kd_now, kd_meter, kd_slot, kd_path, kd_l1, kd_l2, kd_l3, kd_l4, kd_l5, kd_l6, kd_l7, kd_pick, kd_gad, kd_cov, kd_room, kd_say, Count };
+enum Param { koutput, kgadget, kvolume, kreal, kmix, ksignal, kdamage, knoise, knlevel, kcover, kcvamt, kmic, kdist, kroom, krmamt, klows, kdrops, ktuning, klowcut, khighcut, krate, kbits, kbattery, krattle, ktorn, kntone, kwhen, kcvsize, kcvtone, kangle, kmdrive, krmsize, kdecay, kpre, krmtone, krmwidth, kmove, ksurf, kevery, korder, kburst, kslotb, kslotc, kslotd, kchance, ksquash, klow, khigh, kwidth, kspeakers, kpower, kknext, kkl1, kkl2, kkl3, kkl4, kkl5, kkl6, kkl7, kkup, kkdown, kkback, kkgad, kkcov, kkroom, kkclear, kb_motor, kb_water, kb_stick, kb_cross, kb_howl, kb_ring, kb_tone, kb_bend, kd_now, kd_meter, kd_slot, kd_path, kd_l1, kd_l2, kd_l3, kd_l4, kd_l5, kd_l6, kd_l7, kd_pick, kd_gad, kd_cov, kd_room, kd_say, kbank_gadget, kbank_cover, kbank_room, Count };
 constexpr int kLive0 = kd_now, kBent0 = kb_motor, kKey0 = kpower, kMeter = 13, kLines = 7;
 inline mpc::Param descriptor(int i) {
     switch (i) {
@@ -96,8 +96,11 @@ inline mpc::Param descriptor(int i) {
     case 87: return mpc::boolParam("d_cov","Your Cover Is",false);
     case 88: return mpc::boolParam("d_room","Your Room Is",false);
     case 89: return mpc::boolParam("d_say","Message",false);
+    case 90: return mpc::intParam("bank_gadget","Bank Gadget",0,99,0,"");
+    case 91: return mpc::intParam("bank_cover","Bank Cover",0,99,0,"");
+    case 92: return mpc::intParam("bank_room","Bank Room",0,99,0,"");
     default: return {};
     }
 }
-constexpr const char* unitOf[] = {"dB","","dB","%","%","","%","","%","","%","","%","","%","%","%","%","%","%","%","bit","%","%","%","%","","%","%","%","%","%","%","ms","%","%","%","","","","%","","","","%","%","dB","dB","%","","","","","","","","","","","","","","","","","","%","%","%","%","%","%","","","","","","","","","","","","","","","","","",""};
+constexpr const char* unitOf[] = {"dB","","dB","%","%","","%","","%","","%","","%","","%","%","%","%","%","%","%","bit","%","%","%","%","","%","%","%","%","%","%","ms","%","%","%","","","","%","","","","%","%","dB","dB","%","","","","","","","","","","","","","","","","","","%","%","%","%","%","%","","","","","","","","","","","","","","","","","","","","",""};
 }

@@ -14,6 +14,7 @@
 #include "gc_preset_report.h"   // the MPC's knobs follow a preset pick
 #include "pz_engine.h"
 #include "pz_bank.h"
+#include "gc_banks.h"
 
 #include <chrono>
 #include <condition_variable>
@@ -42,7 +43,7 @@ public:
         for (int i = 0; i < Count; ++i)
         {
             mpc::Param p = descriptor(i);
-            if (i >= kLive0 || (i >= kkl1 && i <= kkclear)) p.automatable = false;
+            if ((i >= kLive0 && i < kbank_gadget) || (i >= kkl1 && i <= kkclear)) p.automatable = false;
             addParam(p);
         }
         for (const Program& pr : bank())
@@ -132,6 +133,7 @@ public:
         auto say = [&](const char* f, double x) { std::snprintf(b, sizeof b, f, x); out = b; return true; };
         const mpc::Param& p = param(i);
         if (const int t = textOf(i); t >= 0) { std::lock_guard<std::mutex> lk(txt_); out = text_[t]; return true; }
+        if (i >= kbank_gadget) { out = shelf_.text((int)std::lround(v)); return true; }
         if (i >= kLive0 || (i >= kkl1 && i <= kkclear)) { out.clear(); return true; }
         switch (i)
         {
@@ -196,7 +198,7 @@ private:
         i.name = "Pawnz";
         i.vendor = "GreasyCratez";
         i.uniqueId = MPC_FOURCC('P', 'w', 'n', 'z');         // == "uid" in plugin.json
-        i.version = 1000;                                    // 0.1.0 = X*10000 + Y*1000 + Z*10
+        i.version = 1010;                                    // 0.1.1 = X*10000 + Y*1000 + Z*10
         i.isInstrument = false;
         i.numInputs = 2;
         i.numOutputs = 2;
@@ -284,7 +286,8 @@ private:
         else
         {
             Audio a;
-            const std::string found = relocate(path, dir_);
+            std::string found = relocate(path, dir_);
+            if (found.empty()) { shelf_.look(dir_); found = shelf_.path(shelf_.find(path)); }   // the plugin was moved
             if (found.empty() || !loadWav(found, 4.0f, a)) say(tGad + t, "Missing: " + fitText(stem(path), 18));
             else { yours_[t] = fromFile(a, ms[t], t == 2); say(tGad + t, fitText(a.name, 26)); }
         }
@@ -343,6 +346,33 @@ private:
         }
         say(tPath, (brDir_.empty() ? std::string("Drives and places") : fitText(brDir_, 30)) + (n > kLines ? "   " + std::to_string(top_ / kLines + 1) + " / " + std::to_string((n + kLines - 1) / kLines) : ""));
     }
+    void take(int t, const std::string& path)                    // a file of yours becomes Your Gadget, Cover or Room
+    {
+        { std::lock_guard<std::mutex> lk(txt_); user_[t] = path; ++serial_[t]; }
+        put(t == 0 ? kgadget : t == 1 ? kcover : kroom, (float)((t == 0 ? kGadgets : t == 1 ? kCovers : kRooms) - 1));
+        say(tSay, t == 0 ? "On the shelf as Your Gadget" : t == 1 ? "In use as Your Cover" : "In use as Your Room");
+    }
+    void lookBanks() { if (shelf_.look(dir_)) for (int t = 0; t < 3; ++t) notifyHostParameterChanged(kbank_gadget + t); }
+    // The Bank knobs: a file of the plugin's Banks folder. They follow what is loaded in another way.
+    void banksTick()
+    {
+        for (int t = 0; t < 3; ++t)
+        {
+            const int p = kbank_gadget + t, n = bankKnob_[t].turned(pick(p), nowMs() < quietUntil_.load(std::memory_order_relaxed));
+            if (n == 0) lookBanks();                             // back at None: look for new files
+            const std::string file = n > 0 ? shelf_.path(n) : std::string();
+            Audio a;
+            if (!file.empty()) { if (loadWav(file, 0.5f, a)) take(t, file); else say(tSay, "Cannot read that file"); }
+            if (!bankKnob_[t].idle()) continue;
+            uint32_t serial; std::string used;
+            { std::lock_guard<std::mutex> lk(txt_); serial = serial_[t]; used = user_[t]; }
+            if (serial == bankSerial_[t]) continue;
+            bankSerial_[t] = serial;
+            const int place = shelf_.find(used);
+            put(p, (float)place); bankKnob_[t].set(place);
+            notifyHostParameterChanged(p);                       // the same place may have another name now
+        }
+    }
     bool pressed(int p)                                          // every touch flips the key; flips that come with a load are none
     {
         float& l = keyLast_[p - kkl1]; const float v = getNormalised(p);
@@ -353,7 +383,8 @@ private:
     void keysTick()
     {
         if (restored_.exchange(false, std::memory_order_acq_rel)) for (int i = 0; i < kFileKeys; ++i) keyLast_[i] = getNormalised(kkl1 + i);
-        if (!opened_) { opened_ = true; openFolder("", ""); }
+        if (!opened_) { opened_ = true; openFolder("", ""); lookBanks(); }
+        banksTick();
         const int n = (int)list_.size();
         for (int k = 0; k < kLines; ++k)
             if (pressed(kkl1 + k) && top_ + k < n)
@@ -377,9 +408,7 @@ private:
                 if (cursor_ < 0 || cursor_ >= n || list_[(size_t)cursor_].dir) { say(tSay, "Pick a WAV file first"); continue; }
                 Audio a;
                 if (!loadWav(list_[(size_t)cursor_].path, 0.5f, a)) { say(tSay, "Cannot read that file"); continue; }
-                { std::lock_guard<std::mutex> lk(txt_); user_[t] = list_[(size_t)cursor_].path; ++serial_[t]; }
-                put(t == 0 ? kgadget : t == 1 ? kcover : kroom, (float)((t == 0 ? kGadgets : t == 1 ? kCovers : kRooms) - 1));
-                say(tSay, t == 0 ? "On the shelf as Your Gadget" : t == 1 ? "In use as Your Cover" : "In use as Your Room");
+                take(t, list_[(size_t)cursor_].path);
             }
         if (pressed(kkclear)) { std::lock_guard<std::mutex> lk(txt_); for (int t = 0; t < 3; ++t) if (!user_[t].empty()) { user_[t].clear(); ++serial_[t]; } }
     }
@@ -403,6 +432,7 @@ private:
     float built_ = 0, shown_[Count - kLive0] = {}, keyLast_[kFileKeys] = {};
     bool flip_[kTexts] = {};
     std::vector<BrowseEntry> list_;
+    gcbanks::Shelf shelf_{ gcbanks::wav }; gcbanks::Knob bankKnob_[3]; uint32_t bankSerial_[3] = {};
     int top_ = 0, cursor_ = -1;
     // under txt_
     std::mutex txt_;
